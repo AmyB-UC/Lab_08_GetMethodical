@@ -167,4 +167,41 @@ public class SafeInput
         } while (!valid);
         return retVal;
     }
+
+    public static void prettyHeader(String msg)
+    {
+        int width = 60;
+        int msgLen = msg.length();
+        int innerWidth = width - 6;
+        int totalPadding = innerWidth - msgLen;
+        int leftPadding = totalPadding / 2;
+        int rightPadding = totalPadding - leftPadding;
+
+        // Print top row of stars
+        for (int i = 0; i < width; i++)
+        {
+            System.out.print("*");
+        }
+        System.out.println();
+
+        // Print middle row with message centered
+        System.out.print("***");
+        for (int i = 0; i < leftPadding; i++)
+        {
+            System.out.print(" ");
+        }
+        System.out.print(msg);
+        for (int i = 0; i < rightPadding; i++)
+        {
+            System.out.print(" ");
+        }
+        System.out.println("***");
+
+        // Print bottom row of stars
+        for (int i = 0; i < width; i++)
+        {
+            System.out.print("*");
+        }
+        System.out.println();
+    }
 }
